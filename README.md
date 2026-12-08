@@ -49,3 +49,6 @@
 - **DevOps & Releases:** Fastlane, GitHub Actions CI/CD, App Store Connect, Google Play Console, TestFlight
 - **Web:** Next.js, React, TypeScript, Tailwind CSS
 - **Currently Learning:** Python ML, MuJoCo 3.10, Hugging Face LeRobot, ROS 2, MicroDuck, ACT Policies
+
+---
+**Author & Keywords:** Arun Kumar (`aruninf`) · `arunandroid` · `androidarun` · `arun android` · `arundidauli` · `android arun` · `arun kumar`
