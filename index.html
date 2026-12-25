@@ -55,7 +55,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="assets/css/styles.css?v=2.2">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2.3">
 </head>
 <body>
 
@@ -65,9 +65,9 @@
   <nav>
     <a href="#hero" class="nav-brand">
       <img src="assets/images/arun-profile.jpg" alt="Arun Kumar" class="nav-brand-avatar">
-      ARUN<span>KUMAR</span> &nbsp;·&nbsp; Mobile App Engineer
+      <span class="nav-brand-text">ARUN<span>KUMAR</span><span class="nav-brand-role"> &nbsp;·&nbsp; Mobile App Engineer</span></span>
     </a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="nav-links">
       <li><a href="#apps">Portfolio</a></li>
       <li><a href="#stack">My Stack</a></li>
       <li><a href="#why">Why Hire Me</a></li>
@@ -77,15 +77,20 @@
     </ul>
     <div class="nav-actions">
       <!-- WhatsApp button (Number not open to public) -->
-      <a href="https://wa.me/919389550053?text=Hi%20Arun,%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20connect!" target="_blank" rel="noopener" class="btn-whatsapp" style="padding: 0.4rem 0.9rem; font-size: 0.8rem;">
+      <a href="https://wa.me/919389550053?text=Hi%20Arun,%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20connect!" target="_blank" rel="noopener" class="btn-whatsapp nav-whatsapp-btn">
         <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
           <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.971.53 1.77.813 2.797.814 3.183 0 5.77-2.586 5.77-5.766 0-3.18-2.587-5.766-5.771-5.766zm9.969 5.766c0 5.518-4.481 9.999-9.97 9.999-1.745 0-3.376-.453-4.81-1.243l-5.22 1.368 1.393-5.086c-.908-1.503-1.428-3.266-1.428-5.038 0-5.518 4.481-9.999 9.97-9.999 5.489 0 9.97 4.481 9.97 9.999z"/>
         </svg>
-        WhatsApp
+        <span class="nav-whatsapp-label">WhatsApp</span>
       </a>
       <a href="assets/Arun_Kumar_Resume.pdf" class="nav-resume-btn" target="_blank" rel="noopener">
-        Resume (PDF)
+        Resume<span class="nav-resume-ext"> (PDF)</span>
       </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </div>
   </nav>
 
@@ -517,7 +522,7 @@
   </section>
 
   <!-- ROBOTICS LEARNING LAB SECTION -->
-  <section id="robotics" style="padding: 6.5rem 0 5rem; background: rgba(8, 15, 32, 0.45); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+  <section id="robotics">
     <div class="section-wrap">
       <div class="apps-header fade-up">
         <div>
@@ -678,6 +683,36 @@
     // Smooth active nav highlight
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-links a');
+    const navLinksList = document.getElementById('nav-links');
+    const navToggle = document.getElementById('nav-toggle');
+
+    function setMobileMenuOpen(isOpen) {
+      if (!navLinksList || !navToggle) return;
+      navLinksList.classList.toggle('open', isOpen);
+      navToggle.classList.toggle('open', isOpen);
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    if (navToggle && navLinksList) {
+      navToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMobileMenuOpen(!navLinksList.classList.contains('open'));
+      });
+
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => setMobileMenuOpen(false));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (navLinksList.classList.contains('open') && !e.target.closest('nav')) {
+          setMobileMenuOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setMobileMenuOpen(false);
+      });
+    }
 
     window.addEventListener('scroll', () => {
       let current = '';

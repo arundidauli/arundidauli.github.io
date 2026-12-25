@@ -50,6 +50,7 @@
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
+  overflow-x: hidden;
 }
 
 body {
@@ -97,7 +98,8 @@ nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1rem 6%;
+  gap: 1rem;
+  padding: 1rem 4%;
   background: rgba(6, 13, 26, 0.88);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -110,9 +112,11 @@ nav {
   gap: 10px;
   font-family: var(--font-heading);
   font-weight: 800;
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   color: var(--cyan);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .nav-brand span {
@@ -130,15 +134,16 @@ nav {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 1.2rem;
   list-style: none;
 }
 
 .nav-links a {
   color: var(--gray);
   font-family: var(--font-mono);
-  font-size: 0.84rem;
-  letter-spacing: 0.06em;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
   transition: color var(--transition-fast);
 }
 
@@ -150,6 +155,53 @@ nav {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
+}
+
+.nav-whatsapp-btn {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.8rem;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 38px;
+  height: 38px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  cursor: pointer;
+  padding: 0;
+  transition: all var(--transition-fast);
+}
+
+.nav-toggle:hover {
+  border-color: var(--cyan);
+}
+
+.nav-toggle span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.nav-toggle.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 .nav-badge {
@@ -230,6 +282,13 @@ nav {
   align-items: center;
 }
 
+.hero-inner > *,
+.apps-grid > *,
+.stack-grid > *,
+.why-grid > * {
+  min-width: 0;
+}
+
 .hero-eyebrow {
   display: flex;
   align-items: center;
@@ -298,6 +357,7 @@ nav {
 .ai-pill .dot {
   width: 7px;
   height: 7px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: var(--gold);
   box-shadow: 0 0 10px var(--gold);
@@ -589,6 +649,10 @@ section {
   z-index: 1;
 }
 
+section[id] {
+  scroll-margin-top: 76px;
+}
+
 .section-label {
   display: flex;
   align-items: center;
@@ -802,6 +866,7 @@ section {
   font-family: var(--font-mono);
   font-size: 0.82rem;
   font-weight: 500;
+  overflow-wrap: anywhere;
 }
 
 .app-url:hover {
@@ -885,6 +950,16 @@ section {
   font-size: 0.88rem;
   color: rgba(240, 244, 255, 0.6);
   line-height: 1.7;
+}
+
+/* ==========================================================================
+   ROBOTICS LEARNING LAB
+   ========================================================================== */
+#robotics {
+  padding: 6.5rem 0 5rem;
+  background: rgba(8, 15, 32, 0.45);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 /* ==========================================================================
@@ -1213,10 +1288,20 @@ footer {
 /* ==========================================================================
    RESPONSIVE MEDIA QUERIES
    ========================================================================== */
+@media (max-width: 1320px) {
+  .nav-brand-role {
+    display: none;
+  }
+
+  .nav-links {
+    gap: 1rem;
+  }
+}
+
 @media (max-width: 1024px) {
   .hero-inner {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 2.5rem;
   }
 
   .stack-grid {
@@ -1234,23 +1319,90 @@ footer {
 
 @media (max-width: 768px) {
   nav {
-    padding: 1rem 5%;
+    padding: 0.85rem 5%;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
   }
 
   .nav-links {
     display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: rgba(6, 13, 26, 0.97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.5rem 5% 1rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links li {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .nav-links li:last-child {
+    border-bottom: none;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 0.85rem 0.25rem;
+    font-size: 0.92rem;
+  }
+
+  .section-wrap {
+    padding: 0 5%;
   }
 
   #hero {
-    padding: 7rem 5% 4rem;
+    min-height: auto;
+    padding: 6.5rem 5% 3.5rem;
   }
 
   .hero-name {
-    font-size: 2.8rem;
+    font-size: clamp(2.25rem, 9vw, 2.9rem);
+  }
+
+  .hero-desc {
+    font-size: 0.98rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .hero-stats-card {
+    padding: 1.6rem;
+  }
+
+  #apps,
+  #stack,
+  #why,
+  #robotics,
+  #github-activity,
+  #process {
+    padding: 4rem 0;
+  }
+
+  #cta {
+    padding: 4rem 0 3.5rem;
   }
 
   .numbers-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .big-num {
+    font-size: 2.2rem;
   }
 
   .apps-grid {
@@ -1261,31 +1413,185 @@ footer {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.8rem;
+    margin-bottom: 2.2rem;
   }
 
   .apps-header-desc {
     text-align: left;
+    max-width: 100%;
   }
 
   .stack-grid {
     grid-template-columns: 1fr;
+    margin-top: 2rem;
   }
 
   .why-grid {
     grid-template-columns: 1fr;
+    margin-top: 2rem;
   }
 
   .process-steps {
     grid-template-columns: 1fr;
   }
 
+  .github-card {
+    padding: 1.5rem;
+  }
+
+  .github-stats-pills {
+    flex-wrap: wrap;
+  }
+
+  .github-image-container {
+    padding: 0.5rem;
+  }
+
   .cta-box {
-    padding: 3rem 1.5rem;
+    padding: 2.75rem 1.5rem;
+  }
+
+  .cta-actions {
+    gap: 0.85rem;
   }
 
   footer {
+    padding: 2rem 5%;
     flex-direction: column;
     gap: 0.8rem;
     text-align: center;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 600px) {
+  .nav-whatsapp-btn {
+    padding: 0.42rem 0.65rem;
+  }
+
+  .nav-whatsapp-label {
+    display: none;
+  }
+
+  .nav-resume-btn {
+    padding: 0.38rem 0.7rem;
+    font-size: 0.8rem;
+  }
+
+  .nav-resume-ext {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-brand {
+    font-size: 1rem;
+    gap: 8px;
+  }
+
+  .nav-brand-avatar {
+    width: 28px;
+    height: 28px;
+  }
+
+  .nav-actions {
+    gap: 8px;
+  }
+
+  .ai-pill {
+    font-size: 0.72rem;
+    padding: 0.45rem 0.85rem;
+    line-height: 1.45;
+  }
+
+  .hero-btns {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-btns a {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .profile-header-card {
+    gap: 0.9rem;
+    margin-bottom: 1.3rem;
+    padding-bottom: 1.1rem;
+  }
+
+  .profile-avatar-wrap {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+  }
+
+  .profile-avatar-img {
+    border-radius: 14px;
+  }
+
+  .stat-grid {
+    gap: 1rem;
+    margin-bottom: 1.3rem;
+  }
+
+  .stat-num {
+    font-size: 1.85rem;
+  }
+
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem 1.25rem 1rem;
+  }
+
+  .app-platform-badge {
+    white-space: normal;
+  }
+
+  .app-body {
+    padding: 1.2rem 1.25rem;
+  }
+
+  .app-meta {
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .app-footer-links {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .cta-box {
+    padding: 2.25rem 1.15rem;
+    border-radius: 1rem;
+  }
+
+  .cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cta-actions a,
+  .cta-actions button {
+    width: 100%;
+    justify-content: center;
+    padding: 0.8rem 1rem;
+    font-size: 0.88rem;
+    word-break: break-word;
+    text-align: center;
+  }
+
+  .toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    text-align: center;
+    transform: translateY(20px);
+  }
+
+  .toast.show {
+    transform: translateY(0);
   }
 }
